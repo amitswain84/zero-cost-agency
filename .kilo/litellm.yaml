@@ -1,0 +1,65 @@
+model_list:
+  # 1. ARCHITECT & DEBUG POOL (1M Context + Deep Reasoning)
+  - model_name: agency-architect
+    litellm_params:
+      model: openai/nvidia/nemotron-3-ultra-550b-a55b
+      api_base: https://nvidia.com
+      api_key: os.environ/NVIDIA_API_KEY
+  - model_name: agency-architect
+    litellm_params:
+      model: openai/deepseek-ai/deepseek-r1-0528
+      api_base: https://nvidia.com
+      api_key: os.environ/NVIDIA_API_KEY
+  - model_name: agency-architect
+    litellm_params:
+      model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+      api_key: os.environ/OPENROUTER_API_KEY
+
+  # 2. HEAVY SAAS CODER POOL (Highest Benchmark Open-Weight Coding Models)
+  - model_name: agency-coder
+    litellm_params:
+      model: openai/qwen/qwen3-coder-480b-a35b-instruct
+      api_base: https://nvidia.com
+      api_key: os.environ/NVIDIA_API_KEY
+  - model_name: agency-coder
+    litellm_params:
+      model: openai/deepseek-ai/deepseek-v3.2
+      api_base: https://nvidia.com
+      api_key: os.environ/NVIDIA_API_KEY
+  - model_name: agency-coder
+    litellm_params:
+      model: openai/moonshotai/kimi-k2-instruct
+      api_base: https://nvidia.com
+      api_key: os.environ/NVIDIA_API_KEY
+  - model_name: agency-coder
+    litellm_params:
+      model: openrouter/qwen/qwen3-coder:free
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: agency-coder
+    litellm_params:
+      model: openrouter/openrouter/free
+      api_key: os.environ/OPENROUTER_API_KEY
+
+  # 3. ULTRA-FAST QA & REVIEWS POOL (14,400 Free Daily Requests via Groq)
+  - model_name: agency-fast
+    litellm_params:
+      model: groq/openai/gpt-oss-120b
+      api_key: os.environ/GROQ_API_KEY
+  - model_name: agency-fast
+    litellm_params:
+      model: openrouter/openrouter/free
+      api_key: os.environ/OPENROUTER_API_KEY
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 3
+  timeout: 60
+  allowed_fails: 1
+  cooldown_time: 60
+  fallbacks:
+    - {"agency-architect": ["agency-coder", "agency-fast"]}
+    - {"agency-coder": ["agency-architect", "agency-fast"]}
+    - {"agency-fast": ["agency-coder"]}
+
+general_settings:
+  port: 4000
