@@ -150,16 +150,21 @@ Skills live inside ``.kilo/skills/`` and load **lazily on demand** (zero context
 ```text
 zero-cost-agency/
 ├── .kilo/
-│   ├── kilo.jsonc           # 5 agency modes + 10 pre-wired MCP servers
+│   ├── kilo.jsonc           # 7 specialized agency roles + 10 pre-wired MCP servers
 │   ├── litellm.yaml         # Multi-provider auto-failover model pools
-│   ├── start-router.ps1     # Windows env loader & router launcher
-│   ├── start-router.sh      # macOS/Linux env loader & router launcher
-│   ├── rules/               # ECC 80% context window & fresh-review guardrails
+│   ├── start-router.js      # Cross-platform Node env loader & LiteLLM launcher
+│   ├── rules/               # 80% context window & fresh-review guardrails
+│   ├── workflows/           # /safe-feature branch isolation & verification workflow
 │   └── skills/              # 18 modular SaaS backend, frontend & QA skills
 ├── .vscode/
 │   └── tasks.json           # Auto-starts the LiteLLM router on folder open
+├── scripts/
+│   └── verify.js            # Stack-agnostic typecheck, lint, test & build gate
 ├── AGENTS.md                # Universal project law book & anti-over-engineering rules
-├── setup.js                 # Cross-platform interactive setup wizard
+├── features.json            # Immutable SaaS feature ledger ("passes": true/false)
+├── PROGRESS.md              # Rolling 60-line session handoff log
+├── setup.js                 # Cross-platform interactive wizard & --check health ping
+├── LICENSE                  # MIT License
 └── README.md
 ```
 
