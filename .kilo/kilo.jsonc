@@ -26,7 +26,11 @@
   "agent": {
     "plan": {
       "model": "agency-router/agency-architect",
-      "temperature": 0.2
+      "temperature": 0.2,
+      "permission": {
+        "edit": "deny",
+        "bash": "ask"
+      }
     },
     "code": {
       "model": "agency-router/agency-coder",
@@ -64,7 +68,11 @@
       "color": "#EF4444",
       "model": "agency-router/agency-architect",
       "temperature": 0.1,
-      "prompt": "You are an application security auditor. Load the security-review skill. Audit all endpoints for auth bypass, cross-tenant IDOR leaks, unverified Stripe/Razorpay webhooks, injection flaws, and exposed secrets."
+      "prompt": "You are an application security auditor. Load the security-review skill. Audit all endpoints for auth bypass, cross-tenant IDOR leaks, unverified Stripe/Razorpay webhooks, injection flaws, and exposed secrets.",
+      "permission": {
+        "edit": "deny",
+        "bash": "ask"
+      }
     }
   },
   "mcp": {
@@ -94,7 +102,7 @@
         "-y",
         "chrome-devtools-mcp@latest"
       ],
-      "enabled": true
+      "enabled": false
     },
     "playwright": {
       "type": "local",

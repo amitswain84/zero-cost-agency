@@ -158,7 +158,7 @@ async function main() {
     model: 'kilo/auto-free',
     small_model: fastModel,
     agent: {
-      plan: { model: archModel, temperature: 0.2 },
+      plan: { model: archModel, temperature: 0.2, permission: { edit: 'deny', bash: 'ask' } },
       code: { model: codeModel, temperature: 0.2 },
       debug: { model: archModel, temperature: 0.1 },
       frontend: {
@@ -179,8 +179,8 @@ async function main() {
     mcp: {
       context7: { type: 'local', command: ['npx', '-y', '@upstash/context7-mcp@latest'], enabled: true },
       serena: { type: 'local', command: [serenaBin, 'start-mcp-server', '--context', 'ide-assistant', '--enable-web-dashboard', 'false'], enabled: true },
-      'chrome-devtools': { type: 'local', command: ['npx', '-y', 'chrome-devtools-mcp@latest'], enabled: true },
-      shadcn: { type: 'local', command: ['npx', '-y', 'shadcn@latest', 'mcp'], enabled: true },
+      'chrome-devtools': { type: 'local', command: ['npx', '-y', 'chrome-devtools-mcp@latest'], enabled: false },
+      shadcn: { type: 'local', command: ['npx', '-y', 'shadcn@latest', 'mcp'], enabled: false },
       playwright: { type: 'local', command: ['npx', '-y', '@playwright/mcp@latest'], enabled: enablePlaywright },
       github: {
         type: 'local',
