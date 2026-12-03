@@ -1,0 +1,21 @@
+﻿{
+  "project": "SaaS Application",
+  "rules": [
+    "NEVER delete or weaken existing feature entries or acceptance steps.",
+    "Work on ONLY ONE feature (highest priority where passes === false) per session.",
+    "Flip passes to true ONLY after node scripts/verify.js exits with code 0."
+  ],
+  "features": [
+    {
+      "id": "FEAT-001",
+      "priority": 1,
+      "category": "foundation",
+      "description": "Project scaffold, environment validation, and health check endpoint",
+      "verification_steps": [
+        "App builds cleanly with zero TypeScript or lint errors",
+        "Health endpoint returns HTTP 200 OK"
+      ],
+      "passes": false
+    }
+  ]
+}
