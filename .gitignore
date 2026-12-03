@@ -1,4 +1,6 @@
 .env
+.agents/
 node_modules/
 .ecc/
+.serena/
 

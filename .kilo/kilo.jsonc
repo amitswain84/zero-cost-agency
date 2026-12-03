@@ -56,7 +56,7 @@
     },
           "serena": {
       "type": "local",
-      "command": ["C:\\Users\\kalpa\\.local\\bin\\serena.exe", "start-mcp-server", "--context", "ide-assistant"],
+      "command": ["serena", "start-mcp-server", "--context", "ide-assistant"],
       "enabled": true
     },
     "chrome-devtools": {
