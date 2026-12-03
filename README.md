@@ -40,20 +40,30 @@ Building a complex multi-tenant SaaS with AI usually breaks in three places:
 
 ## 🏗️ How the Agency Works
 
-``````text
+```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                         VS CODE + KILO CODE                             │
-│  ┌───────────┐  ┌───────────┐  ┌───────────┐  ┌──────────┐  ┌────────┐  │
-│  │   PLAN    │  │   CODE    │  │   DEBUG   │  │ FRONTEND │  │   QA   │  │
-│  │ Architect │  │  Builder  │  │ RootCause │  │shadcn/UI │  │Subagent│  │
-│  └─────┬─────┘  └─────┬─────┘  └─────┬─────┘  └────┬─────┘  └───┬────┘  │
-│        └──────────────┴──────────────┼─────────────┴────────────┘       │
+│                                                                         │
+│  PRIMARY MODES (Interactive Execution)                                  │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐ │
+│  │     PLAN     │  │     CODE     │  │    DEBUG     │  │   FRONTEND   │ │
+│  │  Architect   │  │   Builder    │  │  RootCause   │  │  shadcn/UI   │ │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘ │
+│         └─────────────────┴────────┬────────┴─────────────────┘         │
+│                                    ▼                                    │
+│  SPECIALIZED SUBAGENTS (Isolated Context Delegation)                    │
+│  ┌─────────────────────┐  ┌─────────────────────┐  ┌──────────────────┐ │
+│  │    db-architect     │  │  security-auditor   │  │    qa-tester     │ │
+│  │  Schemas & RLS      │  │  Auth & OWASP Audit │  │  Verify Gate     │ │
+│  └──────────┬──────────┘  └──────────┬──────────┘  └────────┬─────────┘ │
+│             └────────────────────────┼──────────────────────┘           │
 │                                      ▼                                  │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
-│  │   MCP & SKILL LAYER (Context-Safe)                                │  │
+│  │   SAFETY HARNESS, MCP & SKILL LAYER (Context-Safe)                │  │
+│  │   • Harness: features.json • PROGRESS.md • scripts/verify.js      │  │
 │  │   • Active MCPs: Serena LSP • Context7 • Chrome DevTools • shadcn │  │
 │  │   • On-Demand MCPs: GitHub • Supabase • Stripe • Cloudflare • etc │  │
-│  │   • 18 Lazy-Loaded Skills (ECC Backend + Vercel + Anthropic UI)   │  │
+│  │   • 18 Lazy-Loaded Skills (Backend, Postgres, Next.js, UI, QA)    │  │
 │  └───────────────────────────────────┬───────────────────────────────┘  │
 └──────────────────────────────────────┼──────────────────────────────────┘
                                        ▼
@@ -64,7 +74,7 @@ Building a complex multi-tenant SaaS with AI usually breaks in three places:
 │  agency-coder     ──► Qwen3-Coder 480B ──► DeepSeek V3.2 ──► Kimi K2    │
 │  agency-fast      ──► Groq GPT-OSS 120B ──► Cerebras / Gemini Flash     │
 └─────────────────────────────────────────────────────────────────────────┘
-``````
+```
 
 ---
 
