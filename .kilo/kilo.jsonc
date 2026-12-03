@@ -9,16 +9,20 @@
         "apiKey": "sk-local-agency"
       },
       "models": {
-        "agency-architect": { "name": "Architect Pool (Nemotron 3 Ultra 550B + Gemini)" },
-        "agency-coder": { "name": "Senior Coder Pool (Multi-Provider Auto-Failover)" },
-        "agency-fast": { "name": "Fast QA Pool (Groq GPT-OSS 120B)" }
+        "agency-architect": {
+          "name": "Architect Pool (Nemotron 3 Ultra 550B + Gemini)"
+        },
+        "agency-coder": {
+          "name": "Senior Coder Pool (Multi-Provider Auto-Failover)"
+        },
+        "agency-fast": {
+          "name": "Fast QA Pool (Groq GPT-OSS 120B)"
+        }
       }
     }
   },
-
   "model": "kilo/auto-free",
   "small_model": "agency-router/agency-fast",
-
   "agent": {
     "plan": {
       "model": "agency-router/agency-architect",
@@ -45,28 +49,60 @@
       "color": "#10B981",
       "model": "agency-router/agency-fast",
       "prompt": "You are a QA automation engineer. Write thorough tests and run terminal checks to confirm zero type or runtime errors."
+    },
+    "db-architect": {
+      "description": "Designs Postgres/Prisma/Drizzle schemas, migrations, and Row-Level Security (RLS) policies",
+      "mode": "subagent",
+      "color": "#8B5CF6",
+      "model": "agency-router/agency-architect",
+      "temperature": 0.1,
+      "prompt": "You are a principal database architect. Load the postgres-patterns and database-migrations skills. Design normalized schemas, strict multi-tenant RLS policies, and safe zero-downtime migrations."
+    },
+    "security-auditor": {
+      "description": "Audits API routes, auth checks, webhooks, and secrets for multi-tenant & OWASP vulnerabilities",
+      "mode": "subagent",
+      "color": "#EF4444",
+      "model": "agency-router/agency-architect",
+      "temperature": 0.1,
+      "prompt": "You are an application security auditor. Load the security-review skill. Audit all endpoints for auth bypass, cross-tenant IDOR leaks, unverified Stripe/Razorpay webhooks, injection flaws, and exposed secrets."
     }
   },
-
   "mcp": {
     "context7": {
       "type": "local",
-      "command": ["npx", "-y", "@upstash/context7-mcp@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
       "enabled": true
     },
-          "serena": {
+    "serena": {
       "type": "local",
-      "command": ["serena", "start-mcp-server", "--context", "ide-assistant"],
+      "command": [
+        "serena",
+        "start-mcp-server",
+        "--context",
+        "ide-assistant"
+      ],
       "enabled": true
     },
     "chrome-devtools": {
       "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
       "enabled": true
     },
     "playwright": {
       "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
+      ],
       "enabled": true
     }
   }
