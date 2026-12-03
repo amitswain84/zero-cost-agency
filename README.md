@@ -2,7 +2,7 @@
 
 # ⚡ zero-cost-agency
 
-**Turn VS Code + Kilo Code into an autonomous, rate-limit-proof SaaS engineering agency—powered by merged free AI model tiers, LSP semantic navigation, 18 precision skills, and 10 pre-wired MCP servers.**
+**An autonomous, rate-limit-proof AI engineering system for VS Code—built to ship complex, multi-tenant SaaS applications with multi-provider failover, isolated feature branches, DB/security subagents, and zero context rot.**
 
 [![Use This Template](https://shields.io)](https://github.com)
 [![Powered by Kilo Code](https://shields.io)](https://kilo.ai)
@@ -95,10 +95,18 @@ code .
 Allow automatic folder tasks to start the LiteLLM failover router at `http://localhost:4000`.
 
 ---
-## 🤖 1. The 5-Role AI Dev Team
+## 🤖 1. The 7-Role AI Dev Team
 
-| Mode | Role | Default Model Pool | What It Does Best |
-| :--- | :--- | :--- | :--- |
+The system separates planning, execution, UI, database design, security auditing, and testing across seven specialized roles:
+- **`plan` (Chief Architect):** Designs system architecture in `SPEC.md` and decomposes features into `features.json`.
+- **`code` (Senior Builder):** Executes multi-file full-stack features with surgical precision and multi-provider failover.
+- **`debug` (Root-Cause Fixer):** Traces stack traces, console errors, and network failures to apply minimal fixes.
+- **`frontend` (UI / shadcn Specialist):** Builds clean, accessible Tailwind and shadcn/ui interfaces.
+- **`db-architect` (Database Subagent):** Designs normalized Postgres schemas, safe migrations, and Row-Level Security (RLS).
+- **`security-auditor` (Security Subagent):** Audits API routes for auth bypass, cross-tenant IDOR leaks, and webhook vulnerabilities.
+- **`qa-tester` (QA Subagent):** Runs automated tests and enforces the `scripts/verify.js` quality gate.
+
+--- | :--- | :--- | :--- |
 | **``plan``** | **Chief Architect** | ``agency-architect`` *(Nemotron 3 Ultra 550B / DeepSeek R1)* | Reads the codebase via Serena, writes ``SPEC.md``, designs Postgres schemas, and breaks work into ``STATE.md``. |
 | **``code``** | **Senior Builder** | ``agency-coder`` *(Qwen3-Coder 480B / DeepSeek V3.2 / Kimi K2)* | Executes multi-file TypeScript/Python features, API routes, and migrations with automatic failover. |
 | **``debug``** | **Root-Cause Fixer** | ``agency-architect`` *(DeepSeek R1 / Nemotron 550B)* | Inspects terminal stack traces and Chrome DevTools console/network logs to apply surgical fixes. |
@@ -163,6 +171,10 @@ zero-cost-agency/
 
 ---
 
-## 🙏 Credits & Ecosystem
+## 🛡️ 4. Mega-Project Safety Harness
 
-Built on top of open-source work from **[Kilo Code](https://kilo.ai)**, **[OpenCode](https://opencode.ai)**, **[LiteLLM](https://github.com)**, **[affaan-m/ECC](https://github.com)**, **[oraios/serena](https://github.com)**, **[Upstash Context7](https://github.com)**, **[shadcn/ui](https://shadcn.com)**, **[vercel-labs/agent-skills](https://github.com)**, and **[anthropics/skills](https://github.com)**.
+Built-in state and verification guardrails prevent context rot and broken builds across large codebases:
+- **`features.json`:** Immutable feature ledger—agents implement one priority feature per session and only mark `"passes": true` after verification.
+- **`PROGRESS.md`:** Rolling 60-line session handoff log so new sessions resume with full context in seconds.
+- **`scripts/verify.js`:** Stack-agnostic quality gate running `typecheck`, `lint`, `test`, and `build` before any merge.
+- **`/safe-feature`:** Slash workflow that isolates work on a feature branch, verifies, and merges cleanly to `main`.
