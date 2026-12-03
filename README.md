@@ -4,11 +4,17 @@
 
 **An autonomous, rate-limit-proof AI engineering system for VS Code—built to ship complex, multi-tenant SaaS applications with multi-provider failover, isolated feature branches, DB/security subagents, and zero context rot.**
 
-[![Use This Template](https://shields.io)](https://github.com)
-[![Powered by Kilo Code](https://shields.io)](https://kilo.ai)
-[![Router: LiteLLM](https://shields.io)](https://github.com)
+[![Use This Template](https://img.shields.io/badge/Template-Use_This_Template-2ea44f?style=flat-square&logo=github)](https://github.com/amitswain84/zero-cost-agency/generate)
+[![IDE](https://img.shields.io/badge/IDE-Kilo_Code-blueviolet?style=flat-square&logo=visualstudiocode)](https://kilo.ai)
+[![Failover Router](https://img.shields.io/badge/Router-LiteLLM-10b981?style=flat-square)](https://github.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-[Quick Start](#-quick-start) • [Architecture](#-architecture) • [Agency Roles](#-1-the-5-role-ai-dev-team) • [MCP Stack](#-2-the-10-pre-wired-saas-mcp-servers) • [Skills](#-3-the-18-layered-precision-skills)
+[![Architecture](https://img.shields.io/badge/Roles-7_Specialized_Agents-8b5cf6?style=flat-square)](#-1-the-7-role-ai-dev-team)
+[![MCP Servers](https://img.shields.io/badge/MCPs-10_Pre--Wired-f59e0b?style=flat-square)](#-2-the-10-pre-wired-saas-mcp-servers)
+[![Precision Skills](https://img.shields.io/badge/Skills-18_Modular-ec4899?style=flat-square)](#-3-the-18-layered-precision-skills)
+[![Harness](https://img.shields.io/badge/Harness-Mega--Project_Ready-06b6d4?style=flat-square)](#-4-mega-project-safety-harness)
+
+[Quick Start](#-quick-start-2-minutes) • [Architecture](#-how-the-agency-works) • [7-Role Team](#-1-the-7-role-ai-dev-team) • [MCP Stack](#-2-the-10-pre-wired-saas-mcp-servers) • [Skills](#-3-the-18-layered-precision-skills) • [Harness](#-4-mega-project-safety-harness)
 
 </div>
 

@@ -211,6 +211,13 @@ async function main() {
   fs.writeFileSync('.kilo/kilo.jsonc', JSON.stringify(kiloConfig, null, 2) + '\n');
   console.log('Generated portable .kilo/kilo.jsonc with all 10 SaaS MCP servers.');
 
+  // Mirror .kilo/skills to .agents/skills locally (gitignored) for Google Antigravity compatibility
+  if (fs.existsSync(".kilo/skills")) {
+    fs.cpSync(".kilo/skills", ".agents/skills", { recursive: true });
+    console.log("Synced .kilo/skills -> .agents/skills for multi-IDE / Antigravity compatibility.");
+  }
+
+
   // 7. Generate Cross-Platform Node Router Launcher (.kilo/start-router.js) & VS Code Task
   const routerRunner = [
     "const fs = require('fs');",
