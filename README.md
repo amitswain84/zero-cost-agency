@@ -104,20 +104,16 @@ Allow automatic folder tasks to start the LiteLLM failover router at `http://loc
 ## 🤖 1. The 7-Role AI Dev Team
 
 The system separates planning, execution, UI, database design, security auditing, and testing across seven specialized roles:
-- **`plan` (Chief Architect):** Designs system architecture in `SPEC.md` and decomposes features into `features.json`.
-- **`code` (Senior Builder):** Executes multi-file full-stack features with surgical precision and multi-provider failover.
-- **`debug` (Root-Cause Fixer):** Traces stack traces, console errors, and network failures to apply minimal fixes.
-- **`frontend` (UI / shadcn Specialist):** Builds clean, accessible Tailwind and shadcn/ui interfaces.
-- **`db-architect` (Database Subagent):** Designs normalized Postgres schemas, safe migrations, and Row-Level Security (RLS).
-- **`security-auditor` (Security Subagent):** Audits API routes for auth bypass, cross-tenant IDOR leaks, and webhook vulnerabilities.
-- **`qa-tester` (QA Subagent):** Runs automated tests and enforces the `scripts/verify.js` quality gate.
 
---- | :--- | :--- | :--- |
-| **``plan``** | **Chief Architect** | ``agency-architect`` *(Nemotron 3 Ultra 550B / DeepSeek R1)* | Reads the codebase via Serena, writes ``SPEC.md``, designs Postgres schemas, and breaks work into ``STATE.md``. |
-| **``code``** | **Senior Builder** | ``agency-coder`` *(Qwen3-Coder 480B / DeepSeek V3.2 / Kimi K2)* | Executes multi-file TypeScript/Python features, API routes, and migrations with automatic failover. |
-| **``debug``** | **Root-Cause Fixer** | ``agency-architect`` *(DeepSeek R1 / Nemotron 550B)* | Inspects terminal stack traces and Chrome DevTools console/network logs to apply surgical fixes. |
-| **``frontend``** | **UI / shadcn Specialist** | ``agency-coder`` *(Kimi K2 / Qwen3-Coder)* | Uses the ``shadcn`` MCP and ``frontend-design`` skill to build clean, accessible Tailwind interfaces. |
-| **``qa-tester``** | **Automated QA Subagent** | ``agency-fast`` *(Groq GPT-OSS 120B / OpenRouter)* | Spawned automatically to write unit/E2E tests and verify zero type or lint errors. |
+| Mode / Role | Type | Model Pool | Core Responsibility |
+| :--- | :--- | :--- | :--- |
+| **`plan`** *(Chief Architect)* | Primary | `agency-architect` *(Nemotron 3 Ultra 550B / DeepSeek R1)* | Designs system architecture in `SPEC.md` and decomposes features into `features.json`. |
+| **`code`** *(Senior Builder)* | Primary | `agency-coder` *(Qwen3-Coder 480B / DeepSeek V3.2 / Kimi K2)* | Executes multi-file full-stack features with surgical precision and multi-provider failover. |
+| **`debug`** *(Root-Cause Fixer)* | Primary | `agency-architect` *(DeepSeek R1 / Nemotron 550B)* | Traces stack traces, console errors, and network failures to apply minimal fixes. |
+| **`frontend`** *(UI / shadcn Specialist)* | Primary | `agency-coder` *(Kimi K2 / Qwen3-Coder)* | Uses `shadcn` MCP and `frontend-design` skill to build clean, responsive Tailwind interfaces. |
+| **`db-architect`** *(Database Specialist)* | Subagent | `agency-architect` *(Nemotron 550B / DeepSeek R1)* | Designs normalized Postgres schemas, safe migrations, and Row-Level Security (RLS). |
+| **`security-auditor`** *(Security Specialist)* | Subagent | `agency-architect` *(DeepSeek R1 / Nemotron 550B)* | Audits endpoints for auth bypass, cross-tenant IDOR leaks, and webhook vulnerabilities. |
+| **`qa-tester`** *(QA & Verification)* | Subagent | `agency-fast` *(Groq GPT-OSS 120B / OpenRouter)* | Runs automated tests and enforces the `scripts/verify.js` quality gate. |
 
 ---
 
