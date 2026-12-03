@@ -267,4 +267,31 @@ async function main() {
   rl.close();
 }
 
-main();
+async function checkModels() {
+  console.log("\nChecking live model pools on http://localhost:4000 ...\n");
+  const pools = ["agency-architect", "agency-coder", "agency-fast"];
+  for (const model of pools) {
+    try {
+      const res = await fetch("http://localhost:4000/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer sk-local-agency" },
+        body: JSON.stringify({ model, messages: [{ role: "user", content: "Reply OK" }], max_tokens: 5 })
+      });
+      const data = await res.json();
+      if (res.ok && data.choices?.[0]) {
+        console.log(`[PASS] ${model} -> routed to: ${data.model || "active"}`);
+      } else {
+        console.log(`[FAIL] ${model} -> ${data.error?.message || res.statusText}`);
+      }
+    } catch (err) {
+      console.log(`[DOWN] ${model} -> Router not reachable on port 4000 (${err.message})`);
+    }
+  }
+  process.exit(0);
+}
+
+if (process.argv.includes("--check")) {
+  checkModels();
+} else {
+  main();
+}
