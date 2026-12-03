@@ -1,4 +1,4 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
 const { execSync } = require('child_process');
@@ -11,8 +11,8 @@ const isWin = process.platform === 'win32';
 const homeDir = os.homedir();
 
 async function main() {
-  console.log('\nWelcome to ZERO-COST-AGENCY Setup Wizard');
-  console.log('==========================================');
+  console.log('\nWelcome to ZERO-COST-AGENCY Universal Setup Wizard');
+  console.log('====================================================');
   console.log('Press ENTER to skip any API key or optional MCP.\n');
 
   // 1. Collect Free / Pro API Keys
@@ -99,18 +99,36 @@ async function main() {
     if (!coderModels.length) coderModels.push(allPool[0].replace(/model_name: .+/, 'model_name: agency-coder'));
     if (!fastModels.length) fastModels.push(allPool[0].replace(/model_name: .+/, 'model_name: agency-fast'));
 
-    const yaml = `model_list:\n${[...architectModels, ...coderModels, ...fastModels].join('\n')}\n\nrouter_settings:\n  routing_strategy: simple-shuffle\n  num_retries: 3\n  timeout: 60\n  allowed_fails: 1\n  cooldown_time: 60\n  fallbacks:\n    - {"agency-architect": ["agency-coder", "agency-fast"]}\n    - {"agency-coder": ["agency-architect", "agency-fast"]}\n    - {"agency-fast": ["agency-coder"]}\n\ngeneral_settings:\n  port: 4000\n`;
+    const yaml = [
+      'model_list:',
+      ...architectModels,
+      ...coderModels,
+      ...fastModels,
+      '',
+      'router_settings:',
+      '  routing_strategy: simple-shuffle',
+      '  num_retries: 3',
+      '  timeout: 60',
+      '  allowed_fails: 1',
+      '  cooldown_time: 60',
+      '  fallbacks:',
+      '    - {"agency-architect": ["agency-coder", "agency-fast"]}',
+      '    - {"agency-coder": ["agency-architect", "agency-fast"]}',
+      '    - {"agency-fast": ["agency-coder"]}',
+      '',
+      'general_settings:',
+      '  port: 4000'
+    ].join('\n') + '\n';
+
     fs.writeFileSync('.kilo/litellm.yaml', yaml);
     console.log('Built custom .kilo/litellm.yaml for your active API keys.');
   }
-
   // 5. Install Serena LSP Agent via uv & Resolve Exact Cross-Platform Binary Path
   console.log('\nConfiguring Serena LSP & MCP Servers...');
   const serenaBin = isWin ? path.join(homeDir, '.local', 'bin', 'serena.exe') : path.join(homeDir, '.local', 'bin', 'serena');
   try {
-    const uvCmd = isWin && fs.existsSync(path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'WinGet', 'Links', 'uv.exe'))
-      ? `"${path.join(process.env.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links', 'uv.exe')}"`
-      : 'uv';
+    const winUv = path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'WinGet', 'Links', 'uv.exe');
+    const uvCmd = isWin && fs.existsSync(winUv) ? `"${winUv}"` : 'uv';
     execSync(`${uvCmd} tool install --python 3.12 serena-agent`, { stdio: 'inherit' });
   } catch (e) {
     console.log('Could not auto-install serena-agent via uv (you can run `uv tool install --python 3.12 serena-agent` manually).');
@@ -164,56 +182,89 @@ async function main() {
       'chrome-devtools': { type: 'local', command: ['npx', '-y', 'chrome-devtools-mcp@latest'], enabled: true },
       shadcn: { type: 'local', command: ['npx', '-y', 'shadcn@latest', 'mcp'], enabled: true },
       playwright: { type: 'local', command: ['npx', '-y', '@playwright/mcp@latest'], enabled: enablePlaywright },
-github: {
-type: 'local',
-command: ['npx', '-y', '@modelcontextprotocol/server-github'],
-environment: { GITHUB_PERSONAL_ACCESS_TOKEN: '{env:GITHUB_TOKEN}' },
-enabled: enableGithub
-},
-supabase: {
-type: 'local',
-command: ['npx', '-y', '@supabase/mcp-server-supabase@latest', '--access-token', '{env:SUPABASE_ACCESS_TOKEN}'],
-enabled: enableSupabase
-},
-stripe: {
-type: 'local',
-command: ['npx', '-y', '@stripe/mcp', '--tools=all', '--api-key={env:STRIPE_SECRET_KEY}'],
-enabled: enableStripe
-},
-cloudflare: {
-type: 'local',
-command: ['npx', '-y', '@cloudflare/mcp-server-cloudflare'],
-environment: { CLOUDFLARE_API_TOKEN: '{env:CLOUDFLARE_API_TOKEN}', CLOUDFLARE_ACCOUNT_ID: '{env:CLOUDFLARE_ACCOUNT_ID}' },
-enabled: enableCloudflare
-},
-vercel: { type: 'remote', url: 'vercel.com', enabled: enableVercel }
+      github: {
+        type: 'local',
+        command: ['npx', '-y', '@modelcontextprotocol/server-github'],
+        environment: { GITHUB_PERSONAL_ACCESS_TOKEN: '{env:GITHUB_TOKEN}' },
+        enabled: enableGithub
+      },
+      supabase: {
+        type: 'local',
+        command: ['npx', '-y', '@supabase/mcp-server-supabase@latest', '--access-token', '{env:SUPABASE_ACCESS_TOKEN}'],
+        enabled: enableSupabase
+      },
+      stripe: {
+        type: 'local',
+        command: ['npx', '-y', '@stripe/mcp', '--tools=all', '--api-key={env:STRIPE_SECRET_KEY}'],
+        enabled: enableStripe
+      },
+      cloudflare: {
+        type: 'local',
+        command: ['npx', '-y', '@cloudflare/mcp-server-cloudflare'],
+        environment: { CLOUDFLARE_API_TOKEN: '{env:CLOUDFLARE_API_TOKEN}', CLOUDFLARE_ACCOUNT_ID: '{env:CLOUDFLARE_ACCOUNT_ID}' },
+        enabled: enableCloudflare
+      },
+      vercel: { type: 'remote', url: 'https://vercel.com', enabled: enableVercel }
+    }
+  };
+
+  fs.writeFileSync('.kilo/kilo.jsonc', JSON.stringify(kiloConfig, null, 2) + '\n');
+  console.log('Generated portable .kilo/kilo.jsonc with all 10 SaaS MCP servers.');
+
+  // 7. Generate Cross-Platform Node Router Launcher (.kilo/start-router.js) & VS Code Task
+  const routerRunner = [
+    "const fs = require('fs');",
+    "const path = require('path');",
+    "const os = require('os');",
+    "const { spawn } = require('child_process');",
+    "const envFile = path.join(__dirname, '..', '.env');",
+    "if (fs.existsSync(envFile)) {",
+    "  for (const line of fs.readFileSync(envFile, 'utf8').split(/\\r?\\n/)) {",
+    "    const idx = line.indexOf('=');",
+    "    if (idx > 0 && !line.trim().startsWith('#')) {",
+    "      const k = line.slice(0, idx).trim();",
+    "      const v = line.slice(idx + 1).trim().replace(/^[\"']|[\"']$/g, '');",
+    "      process.env[k] = v;",
+    "    }",
+    "  }",
+    "}",
+    "const winLinks = path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'WinGet', 'Links');",
+    "const localBin = path.join(os.homedir(), '.local', 'bin');",
+    "process.env.PATH = [winLinks, localBin, process.env.PATH].filter(Boolean).join(path.delimiter);",
+    "const cfg = path.join(__dirname, 'litellm.yaml');",
+    "const child = spawn('uvx', ['--python', '3.12', '--from', 'litellm[proxy]==1.80.11', '--with', 'python-dotenv', 'litellm', '--config', cfg, '--port', '4000'], { stdio: 'inherit', shell: true });",
+    "child.on('exit', (code) => process.exit(code || 0));"
+  ].join('\n') + '\n';
+
+  fs.writeFileSync('.kilo/start-router.js', routerRunner);
+
+  fs.mkdirSync('.vscode', { recursive: true });
+  const vscodeTasks = {
+    version: '2.0.0',
+    tasks: [
+      {
+        label: 'Start Agency Failover Router',
+        type: 'shell',
+        command: 'node .kilo/start-router.js',
+        isBackground: true,
+        runOptions: { runOn: 'folderOpen' },
+        presentation: { reveal: 'silent', panel: 'dedicated' }
+      }
+    ]
+  };
+  fs.writeFileSync('.vscode/tasks.json', JSON.stringify(vscodeTasks, null, 2) + '\n');
+  console.log('Configured cross-platform .kilo/start-router.js and .vscode/tasks.json.');
+
+  // 8. Optional Fresh Git Init for New Projects
+  const freshGit = (await ask('\nInitialize a fresh Git repository for this project? (y/N): ')).toLowerCase() === 'y';
+  if (freshGit) {
+    fs.rmSync('.git', { recursive: true, force: true });
+    execSync('git init && git branch -M main', { stdio: 'inherit' });
+    console.log('Initialized clean Git repository on branch main.');
+  }
+
+  console.log('\nSetup Complete! Open VS Code (`code .`) and start building in Kilo Code!\n');
+  rl.close();
 }
-};
-fs.writeFileSync('.kilo/kilo.jsonc', JSON.stringify(kiloConfig, null, 2));
-console.log('Generated portable .kilo/kilo.jsonc with all 10 SaaS MCP servers.');
-// 7. Create Cross-Platform Start Scripts (.ps1 + .sh)
-const ps1Lines = [
-'$env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:USERPROFILE\.local\bin;$env:Path"',
-'Get-Content "$PSScriptRoot\..\.env" | ForEach-Object {',
-'    if ($_ -match '^([^#=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim().Trim('"'), 'Process') }',
-'}',
-'uvx --python 3.12 --from "litellm[proxy]==1.80.11" --with python-dotenv litellm --config "$PSScriptRoot\litellm.yaml" --port 4000'
-];
-fs.writeFileSync('.kilo/start-router.ps1', ps1Lines.join('\n') + '\n');
-const shLines = [
-'#!/usr/bin/env bash',
-'set -a; [ -f "$(dirname "$0")/../.env" ] && source "$(dirname "$0")/../.env"; set +a',
-'uvx --python 3.12 --from "litellm[proxy]==1.80.11" --with python-dotenv litellm --config "$(dirname "$0")/litellm.yaml" --port 4000'
-];
-fs.writeFileSync('.kilo/start-router.sh', shLines.join('\n') + '\n');
-// 8. Optional Fresh Git Init for New Projects
-const freshGit = (await ask('\nInitialize a fresh Git repository for this project? (y/N): ')).toLowerCase() === 'y';
-if (freshGit) {
-fs.rmSync('.git', { recursive: true, force: true });
-execSync('git init && git branch -M main', { stdio: 'inherit' });
-console.log('Initialized clean Git repository on branch main.');
-}
-console.log('\nSetup Complete! Open VS Code (code .) and start building in Kilo Code!\n');
-rl.close();
-}
+
 main();
