@@ -80,7 +80,7 @@ Building a complex multi-tenant SaaS with AI usually breaks in three places:
 ### 1. Create Your Project
 Clone the repository or use the GitHub template:
 ```bash
-git clone https://github.com my-saas
+git clone https://github.com/amitswain84/zero-cost-agency.git my-saas
 cd my-saas
 ```
 
