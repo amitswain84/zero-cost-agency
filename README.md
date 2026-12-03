@@ -4,12 +4,11 @@
 
 **Turn VS Code + Kilo Code into a rate-limit-proof, multi-agent SaaS engineering agency—powered by merged free AI model tiers, LSP semantic navigation, 18 precision skills, and 10 pre-wired MCP servers.**
 
+[![Use This Template](https://shields.io)](https://github.com)
 [![License: MIT](https://shields.io)](LICENSE)
 [![Powered by Kilo Code](https://shields.io)](https://kilo.ai)
-[![Router: LiteLLM](https://shields.io)](https://github.com)
-[![Skills: ECC + Vercel + Anthropic](https://shields.io)](#3-the-18-layered-precision-skills)
 
-[Quick Start](#-quick-start-2-minutes) • [Architecture](#-how-the-agency-works) • [Agency Roles](#-1-the-5-role-ai-dev-team) • [MCP Stack](#-2-the-10-pre-wired-saas-mcp-servers) • [Laptop Migration](#-moving-to-a-new-machine)
+[Quick Start](#-quick-start-2-minutes) • [Architecture](#-how-the-agency-works) • [Agency Roles](#-1-the-5-role-ai-dev-team) • [MCP Stack](#-2-the-10-pre-wired-saas-mcp-servers) • [Skills](#-3-the-18-layered-precision-skills) • [Structure](#-repository-structure)
 
 </div>
 
@@ -18,14 +17,14 @@
 ## 🎯 Why `zero-cost-agency` Exists
 
 Building a complex multi-tenant SaaS with AI usually breaks in three places:
-1. **Rate-Limit Walls:** Free API tiers throttle you mid-refactor (`429 Too Many Requests`), breaking your flow.
+1. **Rate-Limit Walls:** Free API tiers throttle you mid-refactor (`429 Too Many Requests`), breaking your momentum.
 2. **Context Window Bloat:** Agents read entire 1,000-line files, burn tokens, hallucinate deprecated Next.js/Postgres syntax, and over-engineer simple features.
-3. **Environment Lock-In:** Your prompts, MCP servers, and API configs stay trapped on one laptop.
+3. **Setup Friction:** Wiring up multi-provider failover routers, MCP servers, and engineering guardrails from scratch takes hours for every new project.
 
-**`zero-cost-agency`** solves all three in one portable Git template:
+**`zero-cost-agency`** solves all three in one reusable GitHub template:
 * **Merges Free & Pro Quotas:** A local **LiteLLM** failover router (`localhost:4000`) cascades automatically across **NVIDIA NIM**, **Groq**, **OpenRouter `:free`**, **Cerebras**, **Gemini**, and **`kilo/auto-free`**—or works out of the box with **zero API keys**.
 * **Cuts Token Burn by ~70%:** **Serena LSP** navigates code by symbol instead of dumping full files, while **Karpathy anti-over-engineering rules** in `AGENTS.md` enforce minimal, surgical edits.
-* **100% Portable:** Every rule, skill, MCP server, and VS Code auto-start task lives inside your repository. Moving to a new laptop takes one `git clone` and pasting `.env`.
+* **Plug-and-Play Interactive Wizard:** Run `node setup.js` once—it configures only the API keys and SaaS MCP servers you want, installs dependencies, and resets Git cleanly for your new product.
 
 ---
 
@@ -68,23 +67,29 @@ Building a complex multi-tenant SaaS with AI usually breaks in three places:
   * **Windows:** `winget install --id=astral-sh.uv -e`
   * **macOS / Linux:** `curl -LsSf https://astral.sh | sh`
 
-### 1. Clone & Run the Interactive Setup Wizard
+### 1. Create Your Project From This Template
+Click the green **[Use this template](https://github.com)** button at the top of this repository (or clone it directly):
+
 ```bash
 git clone https://github.com my-saas
 cd my-saas
+```
+
+### 2. Run the Interactive Setup Wizard
+```bash
 node setup.js
 ```
 The interactive `setup.js` wizard will:
 * Prompt for whichever free API keys you have (**NVIDIA NIM, Groq, OpenRouter, Gemini, Cerebras**) — **press `Enter` to skip any key** (if you skip all keys, it configures Kilo Code to run purely on `kilo/auto-free`).
 * Dynamically generate `.kilo/litellm.yaml` and `.kilo/kilo.jsonc` tailored to your exact keys and OS paths.
 * Install `serena-agent` automatically via `uv` and let you toggle optional SaaS MCP servers.
-* Optionally reset `.git` into a clean `main` branch for your new project.
+* Optionally re-initialize a clean `main` Git branch for your new SaaS.
 
-### 2. Launch in VS Code
+### 3. Open in VS Code
 ```bash
 code .
 ```
-When VS Code opens, click **Allow** if prompted to run automatic folder tasks—`.vscode/tasks.json` silently boots your LiteLLM failover router on `http://localhost:4000` in the background.
+When VS Code opens, click **Allow** when prompted to run automatic folder tasks—`.vscode/tasks.json` silently boots your LiteLLM failover router on `http://localhost:4000` in the background.
 
 ---
 
@@ -129,6 +134,26 @@ Skills live inside `.kilo/skills/` and load **lazily on demand** (zero context o
 
 ---
 
+## 📂 Repository Structure
+
+```text
+zero-cost-agency/
+├── .kilo/
+│   ├── kilo.jsonc           # 5 agency modes + 10 pre-wired MCP servers
+│   ├── litellm.yaml         # Multi-provider auto-failover model pools
+│   ├── start-router.ps1     # Windows env loader & router launcher
+│   ├── start-router.sh      # macOS/Linux env loader & router launcher
+│   ├── rules/               # ECC 80% context window & fresh-review guardrails
+│   └── skills/              # 18 modular SaaS backend, frontend & QA skills
+├── .vscode/
+│   └── tasks.json           # Auto-starts the LiteLLM router on folder open
+├── AGENTS.md                # Universal project law book & anti-over-engineering rules
+├── setup.js                 # Cross-platform interactive setup wizard
+└── README.md
+```
+
+---
+
 ## 📋 Daily Agency Workflow
 
 1. **Architect First:** Switch Kilo Code to **`plan`** mode and ask it to write `SPEC.md` and `STATE.md` before touching application files.
@@ -137,18 +162,6 @@ Skills live inside `.kilo/skills/` and load **lazily on demand** (zero context o
 
 ---
 
-## 💻 Moving to a New Machine
-
-1. **On Old Machine:** Push your repo to GitHub (`.env` is safely excluded by `.gitignore`) and back up `.env` in your password manager.
-2. **On New Machine:**
-   ```bash
-   git clone https://github.com my-saas
-   cd my-saas
-   # Restore your backed-up .env file (or run `node setup.js`)
-   uv tool install --python 3.12 serena-agent
-   code .
-   ```
-
----
-
 ## 🙏 Credits & Ecosystem
+
+Built on top of open-source work from **[Kilo Code](https://kilo.ai)**, **[OpenCode](https://opencode.ai)**, **[LiteLLM](https://github.com)**, **[affaan-m/ECC](https://github.com)**, **[oraios/serena](https://github.com)**, **[Upstash Context7](https://github.com)**, **[shadcn/ui](https://shadcn.com)**, **[vercel-labs/agent-skills](https://github.com)**, and **[anthropics/skills](https://github.com)**.
